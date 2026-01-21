@@ -6,6 +6,7 @@ const amount = document.getElementById("amount");
 const form = document.querySelector("form");
 const currency = document.getElementById("currency");
 const footer = document.querySelector("main footer");
+const description = document.getElementById("description");
 
 amount.addEventListener("input", () => {
 
@@ -36,6 +37,9 @@ form.onsubmit = (event) => {
 function convertCurrency (amount, price, symbol){
 
   try {
+
+    description.textContent = `${symbol} 1 = ${price}`
+
     footer.classList.add("show-result")
 
   } catch (error){
