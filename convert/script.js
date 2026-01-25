@@ -7,6 +7,7 @@ const form = document.querySelector("form");
 const currency = document.getElementById("currency");
 const footer = document.querySelector("main footer");
 const description = document.getElementById("description");
+const result = document.getElementById("result");
 
 amount.addEventListener("input", () => {
 
@@ -38,14 +39,24 @@ function convertCurrency (amount, price, symbol){
 
   try {
 
-    description.textContent = `${symbol} 1 = ${price}`
+    description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`
 
-    footer.classList.add("show-result")
+    let total = amount * price;
+    result.textContent = total;
+
+    footer.classList.add("show-result");
 
   } catch (error){
-    console.log(error)
+    console.log(error);
    // footer.classList.remove("show-result")
-    console.log("não foi possivel converter. Tente novamente mais tarde.")
+    console.log("não foi possivel converter. Tente novamente mais tarde.");
   }
 
+}
+
+function formatCurrencyBRL (value) {
+  return Number(value).toLocaleString("pt-BR", {
+    style: "currency", 
+    currency: "BRL",
+  })
 }
