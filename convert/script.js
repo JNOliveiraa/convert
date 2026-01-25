@@ -41,8 +41,15 @@ function convertCurrency (amount, price, symbol){
 
     description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`
 
-    let total = amount * price;
-    result.textContent = total;
+    let total = amount * price
+
+    if (isNaN(total)) {
+      return alert ("Por favor, digite o valor corretamente para converter")
+    }
+
+    total = String(amount * price) .replace(".", ",");
+
+    result.textContent = ` R$ ${total}`
 
     footer.classList.add("show-result");
 
